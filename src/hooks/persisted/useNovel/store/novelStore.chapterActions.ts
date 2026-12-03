@@ -159,7 +159,7 @@ export const createNovelStoreChapterActions = ({
         // Same deferral as getNextChapterBatch: the batched reads are
         // synchronous 1000-row materialisations that must not run mid-scroll.
         await new Promise<void>(resolve => {
-          runWhenIdle(() => resolve(), 1000);
+          runWhenIdle(() => resolve(), 5000);
         });
         await bootstrapService.loadUpToBatch({
           targetBatch: nextTarget,
@@ -204,7 +204,7 @@ export const createNovelStoreChapterActions = ({
         // the list at every batch boundary on novels with >1000 chapters
         // (measured frame drops). Defer it until the thread is idle.
         await new Promise<void>(resolve => {
-          runWhenIdle(() => resolve(), 1000);
+          runWhenIdle(() => resolve(), 5000);
         });
         const result = await bootstrapService.getNextChapterBatch({
           novel: state.novel,

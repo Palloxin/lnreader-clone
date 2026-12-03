@@ -10,7 +10,7 @@ import android.os.SystemClock
  * to it) retries. Everything resets when the list is replaced ([generation]).
  */
 class RangeRequester(private val clock: () -> Long = SystemClock::uptimeMillis) {
-  var batchSize: Int = 1000
+  var batchSize: Int = 5000
     set(value) {
       field = value.coerceAtLeast(1)
       requestedAt.clear()

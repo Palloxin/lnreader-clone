@@ -107,7 +107,7 @@ export interface NativeProps extends ViewProps {
   fastScrollTopInset?: CodegenTypes.WithDefault<CodegenTypes.Float, 0>;
   fastScrollBottomInset?: CodegenTypes.WithDefault<CodegenTypes.Float, 0>;
   /** `onRequestRange` asks for whole batches of this many chapters. */
-  batchSize?: CodegenTypes.WithDefault<CodegenTypes.Int32, 1000>;
+  batchSize?: CodegenTypes.WithDefault<CodegenTypes.Int32, 5000>;
   /**
    * `onScroll` fires on every change only up to this offset (negative: always);
    * past it, only when the offset crosses one of `scrollEventThresholds`.
