@@ -159,7 +159,7 @@ export const createNovelStoreChapterActions = ({
         // Same deferral as getNextChapterBatch: the batched reads are
         // synchronous 1000-row materialisations that must not run mid-scroll.
         await new Promise<void>(resolve => {
-          runWhenIdle(() => resolve(), 1000);
+          runWhenIdle(() => resolve(), 5000);
         });
         await bootstrapService.loadUpToBatch({
           targetBatch: nextTarget,
